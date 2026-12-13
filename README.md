@@ -87,6 +87,7 @@ Each item has a **Label**, what it **Opens**, and optional icons.
 | Opacity | How much of the dashboard shows through |
 | Swipe to hide | Start visible, Start hidden or Off |
 | Hide after | Seconds without a tap before the bar hides. 0 keeps it visible |
+| Fold over kiosk screens | Fold the bar into its tab while the timers, the calendar or another kiosk screen is open, and open it again when the screen closes. Off by default |
 | Keep the dashboard clear | The dashboard ends above the bar instead of under it. On by default |
 | Show over camera views | Keep the bar on screen while a camera view is open, with a Close button. On by default |
 | Hide the bar on | Pages where the bar stays hidden, picked from your dashboards and Home Assistant's own pages. A bare page such as `energy` also covers its sub-pages |

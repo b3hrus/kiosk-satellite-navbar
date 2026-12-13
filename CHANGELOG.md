@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.0
+
+- **Added** **Fold over kiosk screens** under Behavior, off by default: while the timers, the calendar, the alarm list, Call a kiosk or another kiosk screen is open, the bar folds into its tab, so it covers almost nothing and no item is tapped by mistake over a screen the plugin cannot close. Once the screen closes, the bar opens again. A bar folded or opened by hand is left as it is. Needs **Swipe to hide** on.
+
 ## 0.25.0
 
 - **Added** an item lights up while the kiosk screen it opens is on top, as a page item does on its page: a Kiosk link such as ks://timers or ks://intercom, the Calendar, Now playing, the App launcher or Music. A menu lights up for the screen one of its entries opens, and in the open menu the entry does too. While a kiosk screen that no item opens is on top, no item is lit.
