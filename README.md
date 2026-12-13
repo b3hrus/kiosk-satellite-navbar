@@ -13,7 +13,7 @@
 
 ## Why use it
 
-- **Knows where you are.** The item for the page on screen lights up, however you got there.
+- **Knows where you are.** The item for the page on screen lights up, however you got there, and so does the item for a kiosk screen such as the timers or the calendar while it is open.
 - **Menus and grids.** An item can open a list, or a grid of tiles for things like cameras. Optionally, a tap opens a page and a long press opens the menu.
 - **More than pages.** Items can open camera views, the calendar, Music Assistant, Now Playing, the screensaver, the app launcher or a web address.
 - **Keeps the dashboard clear.** The dashboard ends above the bar, so no card hides under it. No card-mod needed.

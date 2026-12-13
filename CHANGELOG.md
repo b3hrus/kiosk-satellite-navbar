@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0
+
+- **Added** an item lights up while the kiosk screen it opens is on top, as a page item does on its page: a Kiosk link such as ks://timers or ks://intercom, the Calendar, Now playing, the App launcher or Music. A menu lights up for the screen one of its entries opens, and in the open menu the entry does too. While a kiosk screen that no item opens is on top, no item is lit.
+
 ## 0.24.0
 
 - **Added** **Tiles from** under Appearance: menus with at least this many entries show as tiles, shorter ones as a list. The default, 7, keeps the menus as they were. A lower number keeps a menu from becoming a list that scrolls on a low screen such as an Echo Show 5; Never keeps every menu a list.
