@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.23.1
+
+- **Fixed** a tap on the bar while a kiosk screen covers the dashboard, such as the alarm list, the calendar or Now Playing, did nothing until the screen was closed by hand (issue 12). The tap now closes the screen on top unless it opens that screen itself, and also a screen that was underneath and comes to the top within two seconds. Kiosk Satellite 2026.12.16 refuses plugins `hideTimers` and `hideMusicLibrary`: over those two the bar says so on the plugin page and still navigates underneath, and it closes them once a Kiosk Satellite release allows it. The Call a kiosk sheet has no close command.
+- **Changed** a bar holds up to 32 items and a menu up to 32 entries, the most Kiosk Satellite allows in a list setting, instead of 16.
+
 ## 0.23.0
 
 - **Added** a **Kiosk link** choice for **Opens**, on items and menu entries. It runs any ks:// link, such as ks://dashboard/kitchen to open a native dashboard, or ks://timers. Copy a native dashboard's link from its menu. Needs Kiosk Satellite 2026.10.45.

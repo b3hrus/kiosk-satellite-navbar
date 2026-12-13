@@ -24,7 +24,7 @@ final class NavItem {
 
     static final String DEFAULT_ICON = "mdi:circle-outline";
     static final String CAMERA_ICON = "mdi:cctv";
-    static final int MAX_CHILDREN = 16;
+    static final int MAX_CHILDREN = 32;
 
     final Type type;
     final String label;

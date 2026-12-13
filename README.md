@@ -1,5 +1,7 @@
 # Navigation bar for Kiosk Satellite
 
+> **Fork.** This is a fork of [dimatx/kiosk-satellite-navbar](https://github.com/dimatx/kiosk-satellite-navbar). It closes the kiosk screen on top before a tap navigates ([issue 12](https://github.com/dimatx/kiosk-satellite-navbar/issues/12)) and allows 32 items and 32 menu entries instead of 16. See [CHANGELOG.md](CHANGELOG.md).
+
 **A native navigation bar for [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) wall panels.** It highlights the page you're on, opens menus and camera grids, and keeps your Home Assistant dashboard clear of it. Kiosk Satellite draws it with its own colors, type and icons, so it looks like part of the kiosk.
 
 <p align="center"><img src="docs/images/bar.png" alt="The navigation bar along the bottom of a dashboard" width="720"></p>
@@ -15,7 +17,7 @@
 - **Menus and grids.** An item can open a list, or a grid of tiles for things like cameras. Optionally, a tap opens a page and a long press opens the menu.
 - **More than pages.** Items can open camera views, the calendar, Music Assistant, Now Playing, the screensaver, the app launcher or a web address.
 - **Keeps the dashboard clear.** The dashboard ends above the bar, so no card hides under it. No card-mod needed.
-- **Stays on screen.** The bar stays over camera views, with a **Close** button, and over the Calendar, the Music Library and other plugins' screens such as Music Assistant, so you can switch pages from anywhere. Kiosk Satellite 2026.11.14 or newer is needed for the pages other than camera views.
+- **Stays on screen.** The bar stays over camera views, with a **Close** button, and over the Calendar, the Music Library and other plugins' screens such as Music Assistant, so you can switch pages from anywhere. A tap closes the kiosk screen on top, such as the alarm list or the calendar, so you land where you tapped. Kiosk Satellite 2026.11.14 or newer is needed for the pages other than camera views. Kiosk Satellite does not yet let plugins close the timers and the Music Library, and the Call a kiosk sheet has no close command at all.
 - **Any edge.** A bar along the bottom or top, or a rail down the left or right side.
 - **Out of the way.** Set how translucent it is, and swipe it away behind a small tab.
 - **Made for fleets.** Set it up once on the fleet leader and every kiosk gets the same bar. Each kiosk's **Scale UI** sets its size.
@@ -58,7 +60,7 @@ Each item has a **Label**, what it **Opens**, and optional icons.
 | Kiosk link | A ks:// link, such as ks://dashboard/kitchen | Opens a native dashboard, or any other kiosk screen that has a link, such as ks://timers. Copy a native dashboard's link from its menu. Needs Kiosk Satellite 2026.10.45 |
 | Camera view | One of the kiosk's camera views | Opens the camera view |
 | Calendar | Default, Day, Week, Month or Schedule | Opens the kiosk's calendar on that view. Default uses the view picked under **Settings > Calendar** |
-| Menu | Up to 16 entries | Opens the menu beside the item, or centered on the bar when it is wider than the bar. More than 6 entries show as a grid |
+| Menu | Up to 32 entries | Opens the menu beside the item, or centered on the bar when it is wider than the bar. More than 6 entries show as a grid |
 | Kiosk action | Music, Now playing, Screensaver, App launcher, Reload or Start page | Runs it |
 | App | One of the apps under **Settings > App Launcher > Apps** | Opens the app over the kiosk. Press **Refresh** beside the picker after adding apps. The list is empty while the App Launcher is off or Lockdown Mode is on |
 | Web address | An `https://` address | Loads it in the kiosk |
@@ -69,7 +71,7 @@ Each item has a **Label**, what it **Opens**, and optional icons.
 
 - **Icons.** Leave an icon empty and one is picked from the label, and the bar draws it: *Garage* gets a garage, *Driveway* a road, *Living room* a sofa. **Selected icon** is shown while the item's page is open, often the filled version.
 - **Tap opens.** On a menu item, pick a page here and a tap opens that page while a long press opens the menu. Leave it empty and a tap opens the menu.
-- **Order.** Drag rows by their handle to reorder items or menu entries. A bar holds up to 16 items.
+- **Order.** Drag rows by their handle to reorder items or menu entries. A bar holds up to 32 items, the most Kiosk Satellite allows in a list. A list's saved value can be at most 32 KB, so very long menus may need fewer items.
 - **Smaller screens.** If the bar does not fit, scroll along it to reach the remaining items. Menu grids use fewer columns when space is limited, and tall menus scroll.
 
 ## Settings
