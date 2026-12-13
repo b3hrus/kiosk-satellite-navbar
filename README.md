@@ -1,6 +1,6 @@
 # Navigation bar for Kiosk Satellite
 
-> **Fork.** This is a fork of [dimatx/kiosk-satellite-navbar](https://github.com/dimatx/kiosk-satellite-navbar). It closes the kiosk screen on top before a tap navigates ([issue 12](https://github.com/dimatx/kiosk-satellite-navbar/issues/12)) and allows 32 items and 32 menu entries instead of 16. See [CHANGELOG.md](CHANGELOG.md).
+> **Fork.** This is a fork of [dimatx/kiosk-satellite-navbar](https://github.com/dimatx/kiosk-satellite-navbar). It closes the kiosk screen on top before a tap navigates ([issue 12](https://github.com/dimatx/kiosk-satellite-navbar/issues/12)) allows 32 items and 32 menu entries instead of 16, and narrows the items of a bar too long for the screen. See [CHANGELOG.md](CHANGELOG.md).
 
 **A native navigation bar for [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) wall panels.** It highlights the page you're on, opens menus and camera grids, and keeps your Home Assistant dashboard clear of it. Kiosk Satellite draws it with its own colors, type and icons, so it looks like part of the kiosk.
 
@@ -72,7 +72,7 @@ Each item has a **Label**, what it **Opens**, and optional icons.
 - **Icons.** Leave an icon empty and one is picked from the label, and the bar draws it: *Garage* gets a garage, *Driveway* a road, *Living room* a sofa. **Selected icon** is shown while the item's page is open, often the filled version.
 - **Tap opens.** On a menu item, pick a page here and a tap opens that page while a long press opens the menu. Leave it empty and a tap opens the menu.
 - **Order.** Drag rows by their handle to reorder items or menu entries. A bar holds up to 32 items, the most Kiosk Satellite allows in a list. A list's saved value can be at most 32 KB, so very long menus may need fewer items.
-- **Smaller screens.** If the bar does not fit, scroll along it to reach the remaining items. Menu grids use fewer columns when space is limited, and tall menus scroll.
+- **Smaller screens.** If the bar does not fit, its items get narrower, down to 48 dp, so all of them stay on screen. Only past that, scroll along it to reach the remaining items. Menu grids use fewer columns when space is limited, and tall menus scroll.
 
 ## Settings
 

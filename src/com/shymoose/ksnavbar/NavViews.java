@@ -403,6 +403,13 @@ final class NavViews {
         private int reportedDepth = -1;
 
         @Override protected void onMeasure(int widthSpec, int heightSpec) {
+            if (!config.vertical) {
+                // The screen's width, or less when KS offers less. An exact size may be the overlay's own
+                // last size, which would only narrow the bar further, so it is not used.
+                int available = getResources().getDisplayMetrics().widthPixels;
+                if (MeasureSpec.getMode(widthSpec) == MeasureSpec.AT_MOST) available = Math.min(available, MeasureSpec.getSize(widthSpec));
+                bar.fit(available - 2 * theme.px(config.inset));
+            }
             super.onMeasure(widthSpec, heightSpec);
             int[] size = gate.measured(getMeasuredWidth(), getMeasuredHeight());
             setMeasuredDimension(size[0], size[1]);
@@ -834,6 +841,58 @@ final class NavViews {
             for (int i = 0; i < cells.size(); i++) {
                 drawnIcons.set(i, null);
                 applySelection(i);
+            }
+            // restyle set the natural sizes: a narrowed bar keeps its item length.
+            if (fitted != -1) applyLength(fitted);
+        }
+
+        /** The length every item has while the bar is narrowed to fit, in px, or -1 at the natural length. */
+        private int fitted = -1;
+
+        /**
+         * A bar along the top or bottom narrows its items evenly when they would not all fit in {@code availablePx},
+         * down to the touch minimum, so every item stays on screen without scrolling. Runs before each measure pass
+         * and changes the views only when the length changes, so it never starts a layout loop.
+         */
+        void fit(int availablePx) {
+            if (config.vertical || cells.isEmpty() || availablePx <= 0) return;
+            float s = config.scale;
+            int natural = 0;
+            for (int i = 0; i < cells.size(); i++) natural += naturalLength(labels.get(i));
+            int fixed = getPaddingLeft() + getPaddingRight();
+            if (close != null && close.getVisibility() != GONE) fixed += naturalLength(closeLabel);
+            int min = Math.min(px(NavLayout.MIN_TOUCH_DP), px(68 * s));
+            int length = NavLayout.itemLength(cells.size(), availablePx, natural, fixed, min);
+            if (length != fitted) applyLength(length);
+        }
+
+        /** An item's natural length: at least 68 dp, or its label with the item's padding when the label takes space. */
+        private int naturalLength(TextView label) {
+            float s = config.scale;
+            int length = px(68 * s);
+            if (label.getVisibility() == GONE) return length;
+            int text = (int) Math.ceil(label.getPaint().measureText(label.getText().toString()));
+            return Math.max(length, Math.min(text, px(96 * s)) + px(12 * s));
+        }
+
+        /** Gives every item {@code length} px, or with -1 the natural size restyle sets. */
+        private void applyLength(int length) {
+            fitted = length;
+            float s = config.scale;
+            for (int i = 0; i < cells.size(); i++) {
+                LinearLayout cell = cells.get(i);
+                LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) cell.getLayoutParams();
+                if (params == null) params = new LinearLayout.LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+                params.width = length == -1 ? LayoutParams.WRAP_CONTENT : length;
+                cell.setLayoutParams(params);
+                cell.setMinimumWidth(length == -1 ? px(68 * s) : length);
+                // The pill keeps its padding inside the item, so a narrow item gets a narrower pill.
+                int inner = length == -1 ? px(56 * s) : Math.min(px(56 * s), length - px(12 * s));
+                FrameLayout frame = indicators.get(i);
+                LinearLayout.LayoutParams pill = (LinearLayout.LayoutParams) frame.getLayoutParams();
+                pill.width = Math.max(px(24 * s), inner);
+                frame.setLayoutParams(pill);
+                labels.get(i).setMaxWidth(length == -1 ? px(96 * s) : Math.max(1, length - px(12 * s)));
             }
         }
 

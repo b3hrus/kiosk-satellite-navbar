@@ -400,6 +400,16 @@ public final class ControllerTest {
     }
 
     private static void layoutBounds() {
+        // A bar that fits keeps its natural item length.
+        check(NavLayout.itemLength(9, 1000, 9 * 68, 16, 48) == -1, "a bar that fits is left alone");
+        check(NavLayout.itemLength(10, 696, 10 * 68, 16, 48) == -1, "exactly fitting is fitting");
+        // Too long: every item gets an even share, so all of them are on screen.
+        int length = NavLayout.itemLength(14, 760, 14 * 68, 16, 48);
+        check(length == (760 - 16) / 14 && 14 * length + 16 <= 760, "14 items share the width");
+        check(NavLayout.itemLength(12, 760, 12 * 68 + 4, 16 + 68, 48) == (760 - 16 - 68) / 12, "a Close button keeps its room");
+        // Never below the touch minimum: then the bar scrolls.
+        check(NavLayout.itemLength(32, 760, 32 * 68, 16, 48) == 48, "the touch minimum holds");
+        check(NavLayout.itemLength(0, 760, 0, 16, 48) == -1 && NavLayout.itemLength(5, 0, 340, 16, 48) == -1, "nothing to fit");
         for (int available : new int[] {240, 320, 480, 800}) {
             for (float scale : new float[] {.8f, 1f, 1.4f}) {
                 int margin = Math.round(4 * scale);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.2
+
+- **Changed** a bar along the top or bottom that is too long for the screen narrows its items evenly, down to 48 dp, so every item stays on screen. Before, items past the screen edge were cut off and reachable only by swiping along the bar, which on a 10 inch tablet left room for about 10 to 18 items. A bar that does not fit even at 48 dp still scrolls. Rails on the left and right are unchanged.
+
 ## 0.23.1
 
 - **Fixed** a tap on the bar while a kiosk screen covers the dashboard, such as the alarm list, the calendar or Now Playing, did nothing until the screen was closed by hand (issue 12). The tap now closes the screen on top unless it opens that screen itself, and also a screen that was underneath and comes to the top within two seconds. Kiosk Satellite 2026.12.16 refuses plugins `hideTimers` and `hideMusicLibrary`: over those two the bar says so on the plugin page and still navigates underneath, and it closes them once a Kiosk Satellite release allows it. The Call a kiosk sheet has no close command.

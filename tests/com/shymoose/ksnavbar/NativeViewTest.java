@@ -77,6 +77,23 @@ public final class NativeViewTest {
                 }
             }
         }
+        // A bar too long for the screen narrows its items, down to 48 dp, instead of hiding the last ones.
+        for (int count : new int[] {10, 14, 20}) {
+            for (String labels : new String[] {"Always", "Never"}) {
+                Map<String, Object> settings = settings("Bottom", "100%", labels);
+                settings.put("items", pages(count));
+                NavConfig config = NavConfig.parse(settings);
+                NavViews.Root root = new NavViews.Root(context, theme, config, "/demo/0", null, false, false, new Listener());
+                measure(root, theme.px(800), theme.px(480));
+                FrameLayout viewport = (FrameLayout) root.getChildAt(0);
+                NavViews.Bar bar = (NavViews.Bar) viewport.getChildAt(0);
+                check(bar.getChildCount() == count, "every item is built");
+                for (int i = 0; i < count; i++) check(bar.getChildAt(i).getWidth() >= theme.px(48), "48 dp after narrowing");
+                if (count * 48 + 16 <= 800 - 24) {
+                    check(bar.getChildAt(count - 1).getRight() <= viewport.getWidth(), "the last item is on screen: " + count + " " + labels);
+                }
+            }
+        }
         for (int width : new int[] {240, 320, 480, 800}) {
             for (String scale : new String[] {"80%", "100%", "140%"}) {
                 for (int count : new int[] {6, 16}) {
