@@ -491,6 +491,17 @@ public final class NavbarTest {
         NavConfig auto = NavConfig.parse(new HashMap<String, Object>());
         check(auto.grid(longMenu));
         check(!auto.grid(shortMenu));
+        // Tiles from: 7 by default, as before, and adjustable down or off.
+        NavItem sixMenu = NavItem.fromRow(menuRow("M", "", rows(6)), true);
+        check(!auto.grid(sixMenu));
+        Map<String, Object> six = new HashMap<>();
+        six.put("gridFrom", "6");
+        check(NavConfig.parse(six).grid(sixMenu));
+        check(!NavConfig.parse(six).grid(shortMenu));
+        six.put("gridFrom", "Never");
+        check(!NavConfig.parse(six).grid(longMenu));
+        six.put("gridFrom", "rubbish");
+        check(NavConfig.parse(six).grid(longMenu) && !NavConfig.parse(six).grid(sixMenu));
 
         NavConfig empty = NavConfig.parse(new HashMap<String, Object>());
         check(!empty.top);

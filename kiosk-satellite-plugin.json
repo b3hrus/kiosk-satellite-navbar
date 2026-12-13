@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ks-navbar",
   "name": "Navigation bar",
-  "version": "0.23.2",
+  "version": "0.24.0",
   "apiVersion": 1,
   "minAppVersion": "2026.10.42",
   "minAndroidSdk": 26,
@@ -58,6 +58,25 @@
         "110%",
         "120%",
         "140%"
+      ]
+    },
+    {
+      "key": "gridFrom",
+      "type": "select",
+      "title": "Tiles from",
+      "default": "7",
+      "group": "Appearance",
+      "description": "Menus with at least this many entries show as tiles, shorter ones as a list.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "10",
+        "12",
+        "Never"
       ]
     },
     {

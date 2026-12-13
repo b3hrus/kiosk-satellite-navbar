@@ -20,8 +20,10 @@ final class NavConfig {
     /** Whether the bar can shrink to a tab at its edge, and how it starts. */
     enum Collapse { OFF, START_OPEN, START_COLLAPSED }
 
-    /** Auto switches to a grid above this many entries. */
+    /** Auto switches to a grid above this many entries, unless Tiles from says otherwise. */
     static final int AUTO_GRID_ABOVE = 6;
+    /** The Tiles from choices. Never keeps every menu a list. */
+    static final String GRID_NEVER = "Never";
 
     final Edge edge;
     /** Whether the bar is against the top edge. */
@@ -46,11 +48,13 @@ final class NavConfig {
     /** Hide the bar while a native dashboard shows a popup or more info dialog. */
     final boolean hideDialogs;
     final List<NavItem> items;
+    /** The fewest entries a menu shows as tiles. Integer.MAX_VALUE keeps every menu a list. */
+    final int gridFrom;
     /** One line per item that could not be used. */
     final List<String> problems;
 
     private NavConfig(Edge edge, Labels labels, float scale, int inset, float opacity, Collapse collapse, int autoCollapse, boolean makeRoom, boolean overCameras,
-                      List<String> hideOn, java.util.Set<String> hideScreens, boolean hideDialogs, List<NavItem> items, List<String> problems) {
+                      List<String> hideOn, java.util.Set<String> hideScreens, boolean hideDialogs, List<NavItem> items, int gridFrom, List<String> problems) {
         this.edge = edge;
         this.top = edge == Edge.TOP;
         this.vertical = edge == Edge.LEFT || edge == Edge.RIGHT;
@@ -66,6 +70,7 @@ final class NavConfig {
         this.hideScreens = Collections.unmodifiableSet(hideScreens);
         this.hideDialogs = hideDialogs;
         this.items = Collections.unmodifiableList(items);
+        this.gridFrom = gridFrom;
         this.problems = Collections.unmodifiableList(problems);
     }
 
@@ -111,8 +116,14 @@ final class NavConfig {
         for (int i = 0; i < SCREEN_SETTINGS.length; i += 2) {
             if (Boolean.TRUE.equals(settings.get(SCREEN_SETTINGS[i]))) hideScreens.add(SCREEN_SETTINGS[i + 1]);
         }
+        String gridSetting = text(settings, "gridFrom").trim();
+        int gridFrom = AUTO_GRID_ABOVE + 1;
+        if (GRID_NEVER.equals(gridSetting)) gridFrom = Integer.MAX_VALUE;
+        else if (!gridSetting.isEmpty()) {
+            try { gridFrom = Math.max(1, Integer.parseInt(gridSetting)); } catch (NumberFormatException ignored) {}
+        }
         return new NavConfig(edge, labels, scale, inset, opacity, collapse, autoCollapse, makeRoom, overCameras, hideOn, hideScreens,
-            !Boolean.FALSE.equals(settings.get("hideDialogs")), items, problems);
+            !Boolean.FALSE.equals(settings.get("hideDialogs")), items, gridFrom, problems);
     }
     /** Each Hide on screens switch and the navigation.view name it stands for. */
     static final String[] SCREEN_SETTINGS = {
@@ -136,7 +147,7 @@ final class NavConfig {
 
     /** Whether a menu shows its entries as a grid of tiles rather than a list. */
     boolean grid(NavItem menu) {
-        return menu.children.size() > AUTO_GRID_ABOVE;
+        return menu.children.size() >= gridFrom;
     }
 
     /**

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.0
+
+- **Added** **Tiles from** under Appearance: menus with at least this many entries show as tiles, shorter ones as a list. The default, 7, keeps the menus as they were. A lower number keeps a menu from becoming a list that scrolls on a low screen such as an Echo Show 5; Never keeps every menu a list.
+
 ## 0.23.2
 
 - **Changed** a bar along the top or bottom that is too long for the screen narrows its items evenly, down to 48 dp, so every item stays on screen. Before, items past the screen edge were cut off and reachable only by swiping along the bar, which on a 10 inch tablet left room for about 10 to 18 items. A bar that does not fit even at 48 dp still scrolls. Rails on the left and right are unchanged.

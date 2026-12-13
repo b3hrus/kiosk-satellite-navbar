@@ -60,7 +60,7 @@ Each item has a **Label**, what it **Opens**, and optional icons.
 | Kiosk link | A ks:// link, such as ks://dashboard/kitchen | Opens a native dashboard, or any other kiosk screen that has a link, such as ks://timers. Copy a native dashboard's link from its menu. Needs Kiosk Satellite 2026.10.45 |
 | Camera view | One of the kiosk's camera views | Opens the camera view |
 | Calendar | Default, Day, Week, Month or Schedule | Opens the kiosk's calendar on that view. Default uses the view picked under **Settings > Calendar** |
-| Menu | Up to 32 entries | Opens the menu beside the item, or centered on the bar when it is wider than the bar. More than 6 entries show as a grid |
+| Menu | Up to 32 entries | Opens the menu beside the item, or centered on the bar when it is wider than the bar. From 7 entries, or the number under **Tiles from**, they show as a grid |
 | Kiosk action | Music, Now playing, Screensaver, App launcher, Reload or Start page | Runs it |
 | App | One of the apps under **Settings > App Launcher > Apps** | Opens the app over the kiosk. Press **Refresh** beside the picker after adding apps. The list is empty while the App Launcher is off or Lockdown Mode is on |
 | Web address | An `https://` address | Loads it in the kiosk |
@@ -83,6 +83,7 @@ Each item has a **Label**, what it **Opens**, and optional icons.
 | Position | Bottom, Top, Left or Right. Left and Right make a vertical rail |
 | Labels | Always, Active only or Never |
 | Size | 80% to 140%, on top of the kiosk's **Scale UI** |
+| Tiles from | Menus with at least this many entries show as tiles, shorter ones as a list. 7 by default |
 | Opacity | How much of the dashboard shows through |
 | Swipe to hide | Start visible, Start hidden or Off |
 | Hide after | Seconds without a tap before the bar hides. 0 keeps it visible |
