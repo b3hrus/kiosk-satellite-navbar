@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0
+
+- **Added** **Tab position** under Behavior: the tab of a hidden bar sits in the middle of its edge as before, or at its left or top end, or at its right or bottom end. Move it to a corner when it covers a control in the middle, such as the play button of the music library. The open bar stays in the middle.
+
 ## 0.26.0
 
 - **Added** **Fold over kiosk screens** under Behavior, off by default: while the timers, the calendar, the alarm list, Call a kiosk or another kiosk screen is open, the bar folds into its tab, so it covers almost nothing and no item is tapped by mistake over a screen the plugin cannot close. Once the screen closes, the bar opens again. A bar folded or opened by hand is left as it is. Needs **Swipe to hide** on.

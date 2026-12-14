@@ -20,6 +20,9 @@ final class NavConfig {
     /** Whether the bar can shrink to a tab at its edge, and how it starts. */
     enum Collapse { OFF, START_OPEN, START_COLLAPSED }
 
+    /** Where the tab sits along the bar's edge: the middle, the left or top end, or the right or bottom end. */
+    enum TabPosition { MIDDLE, START, END }
+
     /** Auto switches to a grid above this many entries, unless Tiles from says otherwise. */
     static final int AUTO_GRID_ABOVE = 6;
     /** The Tiles from choices. Never keeps every menu a list. */
@@ -40,6 +43,8 @@ final class NavConfig {
     final int autoCollapse;
     /** Whether the bar folds into its tab while a kiosk screen is on top, and opens again once it closes. */
     final boolean collapseOnScreens;
+    /** Where the folded bar's tab sits along its edge. */
+    final TabPosition tabPosition;
     /** Whether the dashboard keeps clear of the bar. */
     final boolean makeRoom;
     /** Whether the bar stays on screen over an open camera view, with a button to close it. */
@@ -55,7 +60,7 @@ final class NavConfig {
     /** One line per item that could not be used. */
     final List<String> problems;
 
-    private NavConfig(Edge edge, Labels labels, float scale, int inset, float opacity, Collapse collapse, int autoCollapse, boolean collapseOnScreens, boolean makeRoom, boolean overCameras,
+    private NavConfig(Edge edge, Labels labels, float scale, int inset, float opacity, Collapse collapse, int autoCollapse, boolean collapseOnScreens, TabPosition tabPosition, boolean makeRoom, boolean overCameras,
                       List<String> hideOn, java.util.Set<String> hideScreens, boolean hideDialogs, List<NavItem> items, int gridFrom, List<String> problems) {
         this.edge = edge;
         this.top = edge == Edge.TOP;
@@ -67,6 +72,7 @@ final class NavConfig {
         this.collapse = collapse;
         this.autoCollapse = autoCollapse;
         this.collapseOnScreens = collapseOnScreens;
+        this.tabPosition = tabPosition;
         this.makeRoom = makeRoom;
         this.overCameras = overCameras;
         this.hideOn = Collections.unmodifiableList(hideOn);
@@ -126,7 +132,10 @@ final class NavConfig {
             try { gridFrom = Math.max(1, Integer.parseInt(gridSetting)); } catch (NumberFormatException ignored) {}
         }
         boolean collapseOnScreens = collapse != Collapse.OFF && Boolean.TRUE.equals(settings.get("collapseOnScreens"));
-        return new NavConfig(edge, labels, scale, inset, opacity, collapse, autoCollapse, collapseOnScreens, makeRoom, overCameras, hideOn, hideScreens,
+        String tabSetting = text(settings, "tabPosition");
+        TabPosition tabPosition = "Left or top".equals(tabSetting) ? TabPosition.START
+            : "Right or bottom".equals(tabSetting) ? TabPosition.END : TabPosition.MIDDLE;
+        return new NavConfig(edge, labels, scale, inset, opacity, collapse, autoCollapse, collapseOnScreens, tabPosition, makeRoom, overCameras, hideOn, hideScreens,
             !Boolean.FALSE.equals(settings.get("hideDialogs")), items, gridFrom, problems);
     }
     /** Each Hide on screens switch and the navigation.view name it stands for. */

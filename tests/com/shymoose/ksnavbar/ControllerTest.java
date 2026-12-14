@@ -26,6 +26,7 @@ public final class ControllerTest {
         hideOverPopups();
         leaveScreens();
         foldOverScreens();
+        tabPosition();
         statusRecovery();
         stoppedSession();
         layoutBounds();
@@ -334,6 +335,56 @@ public final class ControllerTest {
         check(!collapsed(h.plugin), "with Swipe to hide off the bar never folds");
     }
 
+    /** Tab position: the folded bar moves its tab to a corner of its edge, and back to the middle when it opens. */
+    private static void tabPosition() throws Exception {
+        Fixture f = new Fixture(0);
+        check("bottom".equals(f.host.barAnchor), "the bar sits in the middle of the bottom edge");
+        int shows = f.host.barShows;
+        f.plugin.taps.onCollapse();
+        f.clock.flush();
+        check("bottom".equals(f.host.barAnchor) && f.host.barShows == shows, "by default the tab stays in the middle, without a rebuild");
+
+        String[][] cases = {
+            {"Bottom", "Right or bottom", "bottom-right"}, {"Bottom", "Left or top", "bottom-left"},
+            {"Top", "Right or bottom", "top-right"}, {"Top", "Left or top", "top-left"},
+            {"Left", "Right or bottom", "bottom-left"}, {"Left", "Left or top", "top-left"},
+            {"Right", "Right or bottom", "bottom-right"}, {"Right", "Left or top", "top-right"},
+        };
+        String[] middles = {"bottom", "top", "left", "right"};
+        for (String[] c : cases) {
+            Fixture g = new Fixture(0);
+            Map<String, Object> s = settings(0);
+            s.put("position", c[0]);
+            s.put("tabPosition", c[1]);
+            s.put("collapseOnScreens", true);
+            g.plugin.configure(s);
+            g.clock.flush();
+            String middle = middles[java.util.Arrays.asList("Bottom", "Top", "Left", "Right").indexOf(c[0])];
+            check(middle.equals(g.host.barAnchor), c[0] + ": the open bar stays in the middle");
+            g.plugin.taps.onCollapse();
+            g.clock.flush();
+            check(collapsed(g.plugin) && c[2].equals(g.host.barAnchor), c[0] + " / " + c[1] + ": the tab moves to " + c[2]);
+            g.plugin.taps.onExpand();
+            g.clock.flush();
+            check(!collapsed(g.plugin) && middle.equals(g.host.barAnchor), c[0] + ": opened, the bar is back in the middle");
+            g.plugin.onEvent("ks.navigation.view", map("view", "timers"));
+            g.clock.flush();
+            check(c[2].equals(g.host.barAnchor), c[0] + ": folded over a kiosk screen, the tab is in the corner too");
+            g.plugin.onEvent("ks.navigation.view", map("view", "dashboard"));
+            g.clock.flush();
+            check(middle.equals(g.host.barAnchor), c[0] + ": back on the dashboard the bar is in the middle again");
+        }
+
+        // A bar that starts hidden is built in the corner.
+        Fixture h = new Fixture(0);
+        Map<String, Object> s = settings(0);
+        s.put("collapse", "Start hidden");
+        s.put("tabPosition", "Right or bottom");
+        h.plugin.configure(s);
+        h.clock.flush();
+        check(collapsed(h.plugin) && "bottom-right".equals(h.host.barAnchor), "a bar that starts hidden starts in the corner");
+    }
+
     private static void statusRecovery() {
         Fixture f = new Fixture(0);
         NavTarget target = NavTarget.page("lovelace/lights");
@@ -577,6 +628,7 @@ public final class ControllerTest {
     private static final class Host implements PluginHost {
         final Map<String, List<CommandCallback>> replies = new HashMap<>();
         int barShows;
+        String barAnchor;
         boolean barHidden;
         boolean menu;
         String status = "";
@@ -590,7 +642,7 @@ public final class ControllerTest {
             replies.get(name).remove(0).onResult(ok, value, error);
         }
         public void showOverlay(String key, OverlaySpec spec, OverlayFactory factory) {
-            if ("bar".equals(key)) { barShows++; barHidden = false; }
+            if ("bar".equals(key)) { barShows++; barHidden = false; barAnchor = spec.anchor(); }
             else {
                 menu = true;
                 menus.add(factory);

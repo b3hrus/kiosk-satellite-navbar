@@ -93,6 +93,8 @@ public final class NavbarPlugin implements KioskPlugin {
     private boolean shown;
     /** Whether the shown bar was built to sit over camera views. */
     private boolean builtOver;
+    /** The anchor the bar's overlay was built at. A tab in a corner needs another anchor than the open bar. */
+    private String builtAnchor;
     /** Whether this Kiosk Satellite has the views layer, where the bar stays over every page and view. */
     private boolean viewsLayer = true;
     private int openMenu = -1;
@@ -467,10 +469,11 @@ public final class NavbarPlugin implements KioskPlugin {
             // KS's top layer, which needs a new overlay, and not over the screensaver below that layer.
             boolean over = viewsLayer ? cfg.overCameras : cfg.overCameras && camera != null && !screensaver;
             boolean replace = rebuild.getAndSet(false);
-            if (!shown || replace || over != builtOver) {
+            String anchor = barAnchor(cfg, collapsed);
+            if (!shown || replace || over != builtOver || !anchor.equals(builtAnchor)) {
                 closeMenu();
-                String anchor = anchor(cfg);
                 builtOver = over;
+                builtAnchor = anchor;
                 // Flush with the edge: the view keeps the bar's distance itself, so the tab can touch it.
                 current.showOverlay(BAR, layered(OverlaySpec.at(anchor).closeOnBack(false), over)
                     .enter(OverlaySpec.FADE).exit(OverlaySpec.FADE).transitionDuration(BAR_TRANSITION_MS), new RootFactory());
@@ -506,6 +509,8 @@ public final class NavbarPlugin implements KioskPlugin {
         collapsed = value && config.collapse != NavConfig.Collapse.OFF;
         NavViews.Root view = root.get();
         if (view != null) view.setCollapsed(collapsed);
+        // A tab in a corner sits at another anchor than the open bar, so the overlay moves there.
+        if (shown && !barAnchor(config, collapsed).equals(builtAnchor)) syncOverlay();
         scheduleAutoCollapse();
     }
 
@@ -552,6 +557,7 @@ public final class NavbarPlugin implements KioskPlugin {
         leavingFor = null;
         shown = false;
         builtOver = false;
+        builtAnchor = null;
         openMenu = -1;
         menuView = null;
         menuGeneration++;
@@ -639,6 +645,21 @@ public final class NavbarPlugin implements KioskPlugin {
     private void markMenu(int index) {
         NavViews.Root view = root.get();
         if (view != null) view.setOpenMenu(index);
+    }
+
+    /**
+     * The overlay anchor for the bar: the middle of its edge, or for a folded bar with Tab position set, the corner
+     * at that end of the edge.
+     */
+    static String barAnchor(NavConfig cfg, boolean collapsed) {
+        if (!collapsed || cfg.tabPosition == NavConfig.TabPosition.MIDDLE) return anchor(cfg);
+        boolean start = cfg.tabPosition == NavConfig.TabPosition.START;
+        switch (cfg.edge) {
+            case TOP: return start ? OverlaySpec.TOP_LEFT : OverlaySpec.TOP_RIGHT;
+            case LEFT: return start ? OverlaySpec.TOP_LEFT : OverlaySpec.BOTTOM_LEFT;
+            case RIGHT: return start ? OverlaySpec.TOP_RIGHT : OverlaySpec.BOTTOM_RIGHT;
+            default: return start ? OverlaySpec.BOTTOM_LEFT : OverlaySpec.BOTTOM_RIGHT;
+        }
     }
 
     /** The overlay anchor for the bar's edge. */
