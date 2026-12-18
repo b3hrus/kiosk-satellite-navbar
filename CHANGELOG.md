@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.0
+
+- **Changed** Over Now Playing, with **Now Playing** under **Hide the bar on screens** off, the bar now steps aside only while it would cover something: on the bottom edge, its play controls, or the lyrics or queue under the cover. It returns as soon as they go. Needs Kiosk Satellite 2026.12.16; older releases behave as before. From upstream 0.24.0.
+- **Changed** Redrawn plugin icon, from upstream 0.24.2.
+
 ## 0.27.0
 
 - **Added** **Tab position** under Behavior: the tab of a hidden bar sits in the middle of its edge as before, or at its left or top end, or at its right or bottom end. Move it to a corner when it covers a control in the middle, such as the play button of the music library. The open bar stays in the middle.
